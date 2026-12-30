@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { appConfig, DEFAULT_REDIRECTS, ROUTES } from '../config/app.config.js';
-import { register } from '../services/auth.service.js';
-import { Button } from '../components/Button.jsx';
-import { Input, validateInputValue } from '../components/Input.jsx';
+import { appConfig, DEFAULT_REDIRECTS, ROUTES } from '../../../shared-ui/config/app.config.js';
+import { register } from '../../../shared-ui/services/auth.service.js';
+import { Button } from '../../../shared-ui/components/Button.jsx';
+import { Input, validateInputValue } from '../../../shared-ui/components/Input.jsx';
 
 export function RegisterPage() {
   const [name, setName] = useState('');

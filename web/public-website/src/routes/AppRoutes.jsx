@@ -1,7 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
-import { ROUTES } from '../config/app.config.js';
-import { ProtectedRoute } from './ProtectedRoute.jsx';
-import { GuestRoute } from './GuestRoute.jsx';
+import { ROUTES } from '../../../shared-ui/config/app.config.js';
+import { ProtectedRoute, GuestRoute } from '../../../shared-ui/guards/LoginGuard.jsx';
 import { HomePage } from '../pages/HomePage.jsx';
 import { LoginPage } from '../pages/LoginPage.jsx';
 import { RegisterPage } from '../pages/RegisterPage.jsx';

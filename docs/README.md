@@ -4,36 +4,32 @@ This document explains how the **Sun Next** React full-stack starter template is
 
 ---
 
-## 1. Frontend Architecture (`frontend/`)
+## 1. Frontend Architecture (`web/`)
 
-- **Entry & Root (`frontend/src/main.jsx`, `App.jsx`):** Loads `global.css` and `components.css`, wraps the app in `BrowserRouter` and `AuthProvider`, and renders `AppLayout` + `AppRoutes`.
-- **Configuration (`frontend/src/config/app.config.js`):** Centralizes `appName`, `apiBaseUrl` (`/api`), `ROUTES`, `DEFAULT_REDIRECTS`, and environment detection.
-- **Styles (`frontend/src/styles/global.css`, `components.css`):** CSS3 `:root` design tokens (`--color-primary`, `--color-bg`, `--color-surface`, `--color-text`, `--space-*`, `--radius-*`) and responsive layout/component styles.
-- **Authentication State (`frontend/src/context/AuthContext.jsx`, `hooks/useAuth.js`):**
-  - Stores only safe user fields (`{ id, name, email }`) in React state—never `localStorage` or `sessionStorage`.
-  - Restores login state on browser refresh by calling `GET /api/auth/me` with `credentials: 'same-origin'`.
-- **Routing & Guards (`frontend/src/routes/`):**
-  - `AppRoutes.jsx` defines `/`, `/login`, `/register`, `/dashboard`, and `*` (Not Found).
-  - `ProtectedRoute.jsx` waits for `initialized` and redirects unauthenticated users to `/login`.
-  - `GuestRoute.jsx` redirects authenticated users away from `/login` and `/register` to `/dashboard`.
-- **Services (`frontend/src/services/api.service.js`, `auth.service.js`):** Wraps `fetch` with `credentials: 'same-origin'` and structured error handling.
-- **Reusable Components (`frontend/src/components/` & `layouts/`):**
-  - `AppLayout`, `Header`, `Footer`, `Button`, `Input` (with `validateInputValue`), `Table`, `Dialog`.
+- **Application (`web/public-website/`):**
+  - `index.html`, `src/main.jsx`, and `src/App.jsx` boot React, load shared styles, and wrap `AppRoutes` in `BrowserRouter`, `AuthProvider`, and `AppLayout`.
+  - `src/routes/AppRoutes.jsx` maps `/`, `/login`, `/register`, `/dashboard`, and `*` (Not Found).
+  - `src/pages/` contains `HomePage.jsx`, `LoginPage.jsx`, `RegisterPage.jsx`, `DashboardPage.jsx`, and `NotFoundPage.jsx`.
+- **Shared UI (`web/shared-ui/`):**
+  - `components/`: `Header.jsx`, `Footer.jsx`, `Button.jsx`, `Input.jsx`, `Table.jsx`, `Dialog.jsx`.
+  - `layouts/`: `AppLayout.jsx`.
+  - `services/`: `api.service.js`, `auth.service.js`, `jwt.service.js`.
+  - `guards/`: `LoginGuard.jsx` (`LoginGuard`/`ProtectedRoute` and `GuestGuard`/`GuestRoute`).
+  - `context/` & `hooks/`: `AuthContext.jsx` and `useAuth.js`.
+  - `config/` & `styles/`: `app.config.js`, `global.css`, `components.css`.
 
 ---
 
 ## 2. Backend Architecture (`backend/`)
 
-The Express 5 backend remains unchanged in API behavior and security:
-
-- **`config/`:** Loads `backend/.env` (`app.config.js`) and manages Mongoose (`database.js`). `frontendDistDir` points to `frontend/dist`.
+- **`config/`:** Loads `backend/.env` (`app.config.js`) and manages Mongoose (`database.js`). `frontendDistDir` points to `web/public-website/dist`.
 - **`routes/` & `controllers/`:** `/api/health`, `/api/health/db`, `/api/auth/register`, `/api/auth/login`, `/api/auth/logout`, and `/api/auth/me`.
 - **`middleware/`:** `csrfOriginCheck` (validates `Origin`/`Referer` on state-changing `/api` requests), `authenticateUser` (verifies `sun_next_token` HttpOnly cookie or Bearer token), `validateBody`/`validateParams`/`validateQuery`, and `globalErrorHandler`.
 - **`services/` & `models/`:** `auth.service.js` (`bcryptjs` hashing & JWT signing) and `user.model.js` (`User` schema with `select: false` on `password`).
-- **`server.js`:** Mounts `/api/*` routes first, then serves `frontend/dist` static files, then falls back GET HTML navigation requests to `frontend/dist/index.html`.
+- **`server.js`:** Mounts `/api/*` routes first, then serves `web/public-website/dist` static files, then falls back GET HTML navigation requests to `web/public-website/dist/index.html`.
 
 ---
 
 ## 3. Vite Dev Proxy & CSRF Compatibility
 
-In `frontend/vite.config.js`, `/api` is proxied to `http://localhost:8000` with `changeOrigin: false`. This preserves the browser's `Host` and `Origin` headers so `csrfOriginCheck` and `HttpOnly` `SameSite=Lax` cookies work in both Vite dev mode (`http://localhost:5173`) and Express production serving (`http://localhost:8000`).
+In `web/public-website/vite.config.js`, `/api` is proxied to `http://localhost:8000` with `changeOrigin: false` and `server.fs.allow: ['..']` to allow importing from `web/shared-ui/`. This preserves browser `Host` and `Origin` headers so `csrfOriginCheck` and `HttpOnly` `SameSite=Lax` cookies work in both Vite dev mode (`http://localhost:5173`) and Express production serving (`http://localhost:8000`).

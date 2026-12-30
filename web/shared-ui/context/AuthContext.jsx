@@ -1,5 +1,6 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
-import { getCurrentUser, logout as logoutApi } from '../services/auth.service.js';
+import { verifyJwtSession } from '../services/jwt.service.js';
+import { logout as logoutApi } from '../services/auth.service.js';
 
 export const AuthContext = createContext(null);
 
@@ -38,7 +39,7 @@ export function AuthProvider({ children }) {
 
   const refreshUser = useCallback(async () => {
     try {
-      const result = await getCurrentUser();
+      const result = await verifyJwtSession();
       const safeUser = result.authenticated ? sanitizeUser(result.user) : null;
       setUserState(safeUser);
       return safeUser;

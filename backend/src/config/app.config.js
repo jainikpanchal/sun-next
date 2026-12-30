@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 const BACKEND_DIR = path.resolve(__dirname, '..', '..');
 const PROJECT_ROOT = path.resolve(BACKEND_DIR, '..');
 const ENV_FILE_PATH = path.join(BACKEND_DIR, '.env');
-const FRONTEND_DIST_DIR = path.join(PROJECT_ROOT, 'frontend', 'dist');
+const FRONTEND_DIST_DIR = path.join(PROJECT_ROOT, 'web', 'public-website', 'dist');
 
 // Load backend/.env using Node.js native env loader without overriding existing env vars.
 if (fs.existsSync(ENV_FILE_PATH) && typeof process.loadEnvFile === 'function') {

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { appConfig, ROUTES } from '../config/app.config.js';
-import { Button } from '../components/Button.jsx';
+import { appConfig, ROUTES } from '../../../shared-ui/config/app.config.js';
+import { Button } from '../../../shared-ui/components/Button.jsx';
 
 export function NotFoundPage() {
   const { pathname } = useLocation();

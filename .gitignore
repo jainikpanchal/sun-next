@@ -1,8 +1,8 @@
 # Dependencies & build outputs
 node_modules/
 backend/node_modules/
-frontend/node_modules/
-frontend/dist/
+web/public-website/node_modules/
+web/public-website/dist/
 
 # Environment variables
 .env

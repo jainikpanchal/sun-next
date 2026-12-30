@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { appConfig } from '../config/app.config.js';
-import { Button } from '../components/Button.jsx';
-import { Input, validateInputValue } from '../components/Input.jsx';
-import { Table } from '../components/Table.jsx';
-import { Dialog } from '../components/Dialog.jsx';
+import { appConfig } from '../../../shared-ui/config/app.config.js';
+import { Button } from '../../../shared-ui/components/Button.jsx';
+import { Input, validateInputValue } from '../../../shared-ui/components/Input.jsx';
+import { Table } from '../../../shared-ui/components/Table.jsx';
+import { Dialog } from '../../../shared-ui/components/Dialog.jsx';
 
 const TABLE_COLUMNS = [
   { key: 'component', label: 'Component' },

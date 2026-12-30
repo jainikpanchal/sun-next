@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { appConfig, DEFAULT_REDIRECTS } from '../config/app.config.js';
-import { getCurrentUser } from '../services/auth.service.js';
-import { useAuth } from '../hooks/useAuth.js';
+import { appConfig, DEFAULT_REDIRECTS } from '../../../shared-ui/config/app.config.js';
+import { verifyJwtSession } from '../../../shared-ui/services/jwt.service.js';
+import { useAuth } from '../../../shared-ui/hooks/useAuth.js';
 
 export function DashboardPage() {
   const { user, setUser, clearUser } = useAuth();
@@ -19,7 +19,7 @@ export function DashboardPage() {
       setErrorMessage('');
 
       try {
-        const result = await getCurrentUser();
+        const result = await verifyJwtSession();
         if (!active) {
           return;
         }
