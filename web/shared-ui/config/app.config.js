@@ -8,6 +8,13 @@ export const ROUTES = Object.freeze({
   LOGIN: '/login',
   REGISTER: '/register',
   DASHBOARD: '/dashboard',
+  SOLAR_PANELS: '/services/solar-panels',
+  SOLAR_BATTERIES: '/services/solar-batteries',
+  AIR_CONDITIONING: '/services/air-conditioning',
+  HOT_WATER: '/services/hot-water',
+  LED: '/services/led',
+  REBATES: '/rebates',
+  CHECK_ELIGIBILITY: '/check-eligibility',
 });
 
 export const DEFAULT_REDIRECTS = Object.freeze({

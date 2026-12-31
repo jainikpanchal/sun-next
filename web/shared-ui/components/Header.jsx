@@ -1,24 +1,56 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { appConfig, DEFAULT_REDIRECTS, ROUTES } from '../config/app.config.js';
 import { useAuth } from '../hooks/useAuth.js';
 
+const SERVICE_NAV_ITEMS = [
+  { label: 'Solar Panels', to: ROUTES.SOLAR_PANELS },
+  { label: 'Solar Batteries', to: ROUTES.SOLAR_BATTERIES },
+  { label: 'Smart Air-Conditioning', to: ROUTES.AIR_CONDITIONING },
+  { label: 'Hot Water', to: ROUTES.HOT_WATER },
+  { label: 'LED', to: ROUTES.LED },
+];
+
 export function Header({ brand = appConfig.appName }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const dropdownRef = useRef(null);
   const { user, isAuthenticated, logoutUser } = useAuth();
+  const { pathname } = useLocation();
   const navigate = useNavigate();
+
+  const isServiceRouteActive = SERVICE_NAV_ITEMS.some((item) => pathname === item.to);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape' && menuOpen) {
-        setMenuOpen(false);
+      if (event.key === 'Escape') {
+        if (servicesOpen) {
+          setServicesOpen(false);
+        }
+        if (menuOpen) {
+          setMenuOpen(false);
+        }
       }
     };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [menuOpen]);
 
-  const closeMenu = () => setMenuOpen(false);
+    const handleClickOutside = (event) => {
+      if (servicesOpen && dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setServicesOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [menuOpen, servicesOpen]);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setServicesOpen(false);
+  };
 
   const handleLogout = async () => {
     closeMenu();
@@ -56,6 +88,42 @@ export function Header({ brand = appConfig.appName }) {
             <li>
               <NavLink to={ROUTES.HOME} end className={navClass} onClick={closeMenu}>
                 Home
+              </NavLink>
+            </li>
+
+            <li ref={dropdownRef} className={`sun-nav-dropdown${servicesOpen ? ' is-open' : ''}`}>
+              <button
+                type="button"
+                className={`sun-nav-link sun-nav-dropdown-toggle${isServiceRouteActive ? ' is-active' : ''}`}
+                aria-expanded={servicesOpen}
+                aria-controls="services-submenu"
+                onClick={() => setServicesOpen((prev) => !prev)}
+              >
+                Services
+                <span className="sun-nav-caret" aria-hidden="true">
+                  &#9662;
+                </span>
+              </button>
+              <ul id="services-submenu" className="sun-nav-submenu" aria-label="Services">
+                {SERVICE_NAV_ITEMS.map((item) => (
+                  <li key={item.to}>
+                    <NavLink to={item.to} className={navClass} onClick={closeMenu}>
+                      {item.label}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </li>
+
+            <li>
+              <NavLink to={ROUTES.REBATES} className={navClass} onClick={closeMenu}>
+                Rebates
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink to={ROUTES.CHECK_ELIGIBILITY} className={navClass} onClick={closeMenu}>
+                Check Eligibility
               </NavLink>
             </li>
 

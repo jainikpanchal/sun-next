@@ -1,208 +1,131 @@
-import { useEffect, useState } from 'react';
-import { appConfig } from '../../../shared-ui/config/app.config.js';
-import { Button } from '../../../shared-ui/components/Button.jsx';
-import { Input, validateInputValue } from '../../../shared-ui/components/Input.jsx';
-import { Table } from '../../../shared-ui/components/Table.jsx';
-import { Dialog } from '../../../shared-ui/components/Dialog.jsx';
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { appConfig, ROUTES } from '../../../shared-ui/config/app.config.js';
 
-const TABLE_COLUMNS = [
-  { key: 'component', label: 'Component' },
-  { key: 'implementation', label: 'Implementation' },
-  { key: 'styling', label: 'Styling' },
-  { key: 'status', label: 'Status' },
-];
-
-const TABLE_ROWS = [
-  { component: 'Header', implementation: '<Header />', styling: 'CSS3 Variables', status: 'Ready' },
-  { component: 'Footer', implementation: '<Footer />', styling: 'CSS3 Variables', status: 'Ready' },
-  { component: 'Button', implementation: '<Button />', styling: 'CSS3 Variables', status: 'Ready' },
-  { component: 'Input', implementation: '<Input />', styling: 'CSS3 Variables', status: 'Ready' },
-  { component: 'Table', implementation: '<Table />', styling: 'CSS3 Variables', status: 'Ready' },
-  { component: 'Dialog', implementation: '<Dialog />', styling: 'CSS3 Variables', status: 'Ready' },
+const SERVICE_CARDS = [
+  {
+    key: 'solar-panels',
+    title: 'Solar Panels',
+    description: 'Explore rooftop solar panel systems for homes and businesses.',
+    to: ROUTES.SOLAR_PANELS,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      </svg>
+    ),
+  },
+  {
+    key: 'solar-batteries',
+    title: 'Solar Batteries',
+    description: 'Discover battery storage options to store and manage solar energy.',
+    to: ROUTES.SOLAR_BATTERIES,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2" y="7" width="18" height="10" rx="2" />
+        <path d="M22 10v4" />
+        <path d="M11 10l-2 2h3l-2 2" />
+      </svg>
+    ),
+  },
+  {
+    key: 'smart-air-conditioning',
+    title: 'Smart Air-Conditioning',
+    description: 'View energy-efficient smart heating and cooling solutions.',
+    to: ROUTES.AIR_CONDITIONING,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 2v20M2 12h20" />
+        <path d="m20 16-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4" />
+      </svg>
+    ),
+  },
+  {
+    key: 'hot-water',
+    title: 'Hot Water',
+    description: 'Learn about energy-efficient hot water upgrade options.',
+    to: ROUTES.HOT_WATER,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+      </svg>
+    ),
+  },
+  {
+    key: 'led',
+    title: 'LED',
+    description: 'Browse energy-saving LED lighting upgrades for your property.',
+    to: ROUTES.LED,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M9 18h6M10 22h4" />
+        <path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z" />
+      </svg>
+    ),
+  },
 ];
 
 export function HomePage() {
-  const [heroMessage, setHeroMessage] = useState('');
-  const [buttonFeedback, setButtonFeedback] = useState('');
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [nameError, setNameError] = useState('');
-  const [emailError, setEmailError] = useState('');
-  const [inputFeedback, setInputFeedback] = useState('');
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [dialogFeedback, setDialogFeedback] = useState('');
-
   useEffect(() => {
     document.title = appConfig.appName;
   }, []);
-
-  const handleDemoSubmit = (event) => {
-    event.preventDefault();
-    const nextNameErr = validateInputValue(name, { label: 'Full Name', required: true });
-    const nextEmailErr = validateInputValue(email, { label: 'Email Address', type: 'email', required: true });
-    setNameError(nextNameErr);
-    setEmailError(nextEmailErr);
-
-    if (!nextNameErr && !nextEmailErr) {
-      setInputFeedback(`Valid input: ${name.trim()} (${email.trim()})`);
-    } else {
-      setInputFeedback('Please fix the highlighted validation errors.');
-    }
-  };
 
   return (
     <div className="home-page">
       <section className="hero container" aria-labelledby="welcome-heading">
         <span className="hero-badge">
           <span className="hero-badge-dot" aria-hidden="true" />
-          Sun Next Starter
+          Solar &amp; Energy Solutions
         </span>
         <h1 id="welcome-heading" className="hero-title">
           Welcome to Sun Next
         </h1>
-        <p className="hero-description">Your project foundation is ready.</p>
-        <div className="hero-actions">
-          <Button
-            id="get-started-btn"
-            variant="primary"
-            onClick={() => setHeroMessage('Sun Next setup is verified and ready for the next step.')}
-          >
-            Get Started
-          </Button>
-        </div>
-        {heroMessage ? (
-          <p id="status-message" className="status-message" role="status" aria-live="polite">
-            {heroMessage}
+        <p className="hero-subtitle">Explore Solar &amp; Energy Solutions</p>
+        <div className="hero-description">
+          <p>
+            Sun Next helps homeowners and businesses explore solar panels, solar batteries, smart
+            air-conditioning, hot water and LED lighting solutions.
           </p>
-        ) : null}
+          <p>
+            Discover available rebate information, learn about energy-efficient solutions and check
+            your eligibility through our simple online enquiry form.
+          </p>
+        </div>
       </section>
 
-      <section className="demo-section container" aria-labelledby="demo-heading">
-        <div className="demo-header">
-          <h2 id="demo-heading" className="demo-title">
-            Shared UI Components
-          </h2>
-          <p className="demo-subtitle">Reusable React components styled with Sun Next CSS variables.</p>
-        </div>
-
-        <div className="demo-grid">
-          <article className="demo-card">
-            <h3 className="demo-card-title">Buttons</h3>
-            <div className="demo-row">
-              <Button
-                id="demo-primary-btn"
-                variant="primary"
-                onClick={() => setButtonFeedback('Primary button clicked.')}
-              >
-                Primary Action
-              </Button>
-              <Button
-                id="demo-secondary-btn"
-                variant="secondary"
-                onClick={() => setButtonFeedback('Secondary button clicked.')}
-              >
-                Secondary
-              </Button>
-              <Button variant="primary" disabled>
-                Disabled
-              </Button>
-            </div>
-            <p id="button-status" className="demo-feedback" role="status" aria-live="polite">
-              {buttonFeedback}
+      <section className="container" aria-labelledby="services-overview-heading">
+        <div className="dashboard-overview-section">
+          <div className="dashboard-section-header">
+            <h2 id="services-overview-heading" className="dashboard-section-title">
+              Services Overview
+            </h2>
+            <p className="dashboard-section-subtitle">
+              Select a service to view full information and available options.
             </p>
-          </article>
+          </div>
 
-          <article className="demo-card">
-            <h3 className="demo-card-title">Inputs &amp; Validation</h3>
-            <form id="demo-form" className="demo-form" noValidate onSubmit={handleDemoSubmit}>
-              <Input
-                id="demo-name"
-                label="Full Name"
-                name="fullName"
-                type="text"
-                placeholder="Enter your name"
-                value={name}
-                error={nameError}
-                required
-                onChange={(e) => {
-                  setName(e.target.value);
-                  if (nameError) {
-                    setNameError(validateInputValue(e.target.value, { label: 'Full Name', required: true }));
-                  }
-                }}
-              />
-              <Input
-                id="demo-email"
-                label="Email Address"
-                name="email"
-                type="email"
-                placeholder="you@example.com"
-                value={email}
-                error={emailError}
-                required
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (emailError) {
-                    setEmailError(
-                      validateInputValue(e.target.value, { label: 'Email Address', type: 'email', required: true })
-                    );
-                  }
-                }}
-              />
-              <div className="demo-row">
-                <Button id="validate-inputs-btn" variant="primary" type="submit">
-                  Validate Inputs
-                </Button>
-              </div>
-              <p id="input-status" className="demo-feedback" role="status" aria-live="polite">
-                {inputFeedback}
-              </p>
-            </form>
-          </article>
-
-          <article className="demo-card demo-card-wide">
-            <h3 className="demo-card-title">Dynamic Table</h3>
-            <Table
-              caption="Sun Next Shared Components"
-              columns={TABLE_COLUMNS}
-              rows={TABLE_ROWS}
-              emptyMessage="No components to display."
-            />
-          </article>
-
-          <article className="demo-card demo-card-wide">
-            <h3 className="demo-card-title">Modal Dialog</h3>
-            <div className="demo-row">
-              <Button id="open-dialog-btn" variant="secondary" onClick={() => setDialogOpen(true)}>
-                Open Dialog
-              </Button>
-              <p id="dialog-status" className="demo-feedback" role="status" aria-live="polite">
-                {dialogFeedback}
-              </p>
-            </div>
-          </article>
+          <div className="dashboard-services-grid">
+            {SERVICE_CARDS.map((service) => (
+              <Link
+                key={service.key}
+                to={service.to}
+                className="dashboard-service-card"
+              >
+                <span className="dashboard-service-icon" aria-hidden="true">
+                  {service.icon}
+                </span>
+                <div className="dashboard-service-body">
+                  <h3 className="dashboard-service-title">{service.title}</h3>
+                  <p className="dashboard-service-desc">{service.description}</p>
+                </div>
+                <span className="dashboard-service-cta">
+                  View service <span aria-hidden="true">&rarr;</span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
-
-      <Dialog
-        isOpen={dialogOpen}
-        title="Confirm Action"
-        confirmText="Confirm"
-        cancelText="Cancel"
-        onConfirm={() => setDialogFeedback('Dialog action confirmed.')}
-        onCancel={() => setDialogFeedback('Dialog action cancelled.')}
-        onClose={(reason) => {
-          setDialogOpen(false);
-          if (reason && reason !== 'confirm' && reason !== 'cancel') {
-            setDialogFeedback(`Dialog closed (${reason}).`);
-          }
-        }}
-      >
-        <p>
-          This reusable Sun Next modal supports overlay dismissal, the Escape key, close button, and
-          Confirm/Cancel actions.
-        </p>
-      </Dialog>
     </div>
   );
 }

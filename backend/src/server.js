@@ -4,6 +4,7 @@ import { appConfig } from './config/app.config.js';
 import { connectDatabase, disconnectDatabase } from './config/database.js';
 import healthRouter from './routes/health.routes.js';
 import authRouter from './routes/auth.routes.js';
+import publicRouter from './routes/public.routes.js';
 import { csrfOriginCheck } from './middleware/csrf.middleware.js';
 import {
   apiNotFoundHandler,
@@ -23,6 +24,7 @@ app.use(express.json());
 app.use('/api', csrfOriginCheck);
 app.use('/api/health', healthRouter);
 app.use('/api/auth', authRouter);
+app.use('/api/public', publicRouter);
 
 // Any unmatched /api request returns a consistent JSON 404 (never index.html).
 app.use('/api', apiNotFoundHandler);
